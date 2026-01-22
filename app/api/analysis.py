@@ -1,6 +1,6 @@
 """AI 分析 API 接口。"""
 
-from typing import List, Optional
+from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session
 from datetime import datetime, timezone
@@ -39,17 +39,25 @@ async def analyze_entry(
 
     client = VolcengineClient()
 
-    analyzer = SummaryAnalyzer(client)
-    ai_summary = analyzer.analyze(entry)
+    # 生成摘要
+    summary_analyzer = SummaryAnalyzer(client)
+    ai_summary = summary_analyzer.analyze(entry)
 
-    analyzer = TagAnalyzer(client)
-    ai_tags = analyzer.analyze(entry)
+    # 生成标签
+    tag_analyzer = TagAnalyzer(client)
+    ai_tags = tag_analyzer.analyze(entry)
 
-    analyzer = ScoreAnalyzer(client)
-    ai_score = analyzer.analyze(entry)
+    # 生成分类
+    ai_category = tag_analyzer.classify(entry)
 
+    # 生成评分
+    score_analyzer = ScoreAnalyzer(client)
+    ai_score = score_analyzer.analyze(entry)
+
+    # 更新 entry
     entry.ai_summary = ai_summary
     entry.ai_tags = ai_tags
+    entry.ai_category = ai_category
     entry.ai_score = ai_score
     entry.ai_model_used = model
     entry.ai_processed_at = datetime.now(timezone.utc).isoformat()
@@ -58,19 +66,3 @@ async def analyze_entry(
     session.refresh(entry)
 
     return ApiResponse(data=entry)
-
-
-@router.post("/analyze/batch")
-async def analyze_batch(entry_ids: List[str], session: Session = Depends(get_session)):
-    """批量分析条目"""
-    processed = []
-    skipped = []
-
-    for entry_id in entry_ids:
-        try:
-            # 实现批量分析逻辑
-            processed.append(entry_id)
-        except Exception:
-            skipped.append(entry_id)
-
-    return ApiResponse(data={"processed": processed, "skipped": skipped})

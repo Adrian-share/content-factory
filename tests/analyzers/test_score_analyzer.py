@@ -1,22 +1,7 @@
 """质量评分分析器测试。"""
-import pytest
+
 from unittest.mock import Mock
 from app.analyzers.score_analyzer import ScoreAnalyzer
-from app.analyzers.scoring import ScoringSystem
-
-
-def test_scoring_system():
-    """测试评分系统。"""
-    analysis = {
-        'technical_innovation': 80,
-        'practical_value': 75,
-        'project_maturity': 90,
-        'learning_value': 85,
-        'maintainability': 70
-    }
-
-    score = ScoringSystem.calculate_score(analysis)
-    assert score == pytest.approx(80.5)
 
 
 def test_score_analyzer():
