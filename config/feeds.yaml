@@ -1,0 +1,20 @@
+# GitHub Trending RSS 配置（示例，可在此扩展更多 feed）
+feeds:
+  - id: github_trending_all_weekly
+    feed_url: https://mshibanami.github.io/GitHubTrendingRSS/weekly/all.xml
+    schedule: weekly
+    tags:
+      - github
+      - trending
+      - weekly
+      - all
+    enabled: true
+  - id: github_trending_python_daily
+    feed_url: https://mshibanami.github.io/GitHubTrendingRSS/daily/python.xml
+    schedule: daily
+    tags:
+      - github
+      - trending
+      - daily
+      - python
+    enabled: true
