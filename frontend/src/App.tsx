@@ -2,10 +2,13 @@ import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Dashboard } from './components/Dashboard'
 import { EntryList } from './components/EntryList'
+import { FilterBar } from './components/FilterBar'
 import { triggerCollect } from './api/client'
 
 function App() {
   const [priorityFilter, setPriorityFilter] = useState<number | undefined>()
+  const [aiScoreFilter, setAiScoreFilter] = useState<string>('')
+  const [aiCategoryFilter, setAiCategoryFilter] = useState<string>('')
   const queryClient = useQueryClient()
 
   const collectMutation = useMutation({
@@ -45,7 +48,18 @@ function App() {
         ))}
       </div>
 
-      <EntryList filters={{ priority: priorityFilter }} />
+      <FilterBar
+        aiScoreFilter={aiScoreFilter}
+        aiCategoryFilter={aiCategoryFilter}
+        onScoreFilterChange={setAiScoreFilter}
+        onCategoryFilterChange={setAiCategoryFilter}
+      />
+
+      <EntryList
+        filters={{ priority: priorityFilter }}
+        aiScoreFilter={aiScoreFilter}
+        aiCategoryFilter={aiCategoryFilter}
+      />
     </div>
   )
 }

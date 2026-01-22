@@ -1,0 +1,18 @@
+categories:
+  - name: "前端开发"
+    keywords: ["react", "vue", "javascript", "typescript", "css", "html"]
+
+  - name: "后端开发"
+    keywords: ["python", "django", "flask", "nodejs", "express", "go"]
+
+  - name: "人工智能"
+    keywords: ["machine-learning", "deep-learning", "ai", "nlp", "computer-vision"]
+
+  - name: "数据科学"
+    keywords: ["data-science", "pandas", "numpy", "matplotlib", "data-visualization"]
+
+  - name: "网络安全"
+    keywords: ["security", "cryptography", "encryption", "penetration-testing"]
+
+  - name: "区块链"
+    keywords: ["blockchain", "cryptocurrency", "bitcoin", "ethereum", "smart-contracts"]

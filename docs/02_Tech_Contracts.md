@@ -61,7 +61,15 @@
      "stars": 1200,
      "published_at": "2024-05-12T00:00:00+09:00",
      "collected_at": "2024-05-12T09:00:00+09:00",
-     "source": "github_trending_all_weekly"
+     "source": "github_trending_all_weekly",
+     "ai_summary": "项目提供了一个现代化的 React UI 组件库...",
+     "ai_tags": ["react", "ui", "component"],
+     "ai_score": 85,
+     "ai_category": "前端开发",
+     "ai_analysis": "详细分析...",
+     "ai_processed_at": "2024-05-12T09:00:00+09:00",
+     "ai_model_used": "doubao-pro",
+     "ai_cost": 0.015
    }
    ```
 
@@ -73,6 +81,43 @@
 
 6. `GET /stats/summary`
    - 说明：提供 Sigma 页面顶部所需的聚合指标（今日条数、来源分布、标签热度）。
+
+7. `POST /analyze/entry/{entry_id}`
+   - 说明：分析单个条目，生成 AI 摘要、标签、评分和分类。
+   - 参数：`entry_id`（条目 ID），`model`（可选，分析模型）
+   - 响应：
+   ```json
+   {
+     "data": {
+       "entry_id": "rss:github_trending_all_weekly:open_gpt_tools",
+       "ai_summary": "项目提供了一个现代化的 React UI 组件库...",
+       "ai_tags": ["react", "ui", "component"],
+       "ai_score": 85,
+       "ai_category": "前端开发",
+       "ai_model_used": "doubao-pro",
+       "ai_cost": 0.015
+     },
+     "meta": {},
+     "error": null
+   }
+   ```
+
+8. `POST /analyze/batch`
+   - 说明：批量分析条目，生成 AI 摘要、标签、评分和分类。
+   - 请求：`{ "entry_ids": ["id1", "id2"], "model": "doubao-light" }`
+   - 响应：
+   ```json
+   {
+     "data": {
+       "total_entries": 10,
+       "analyzed_entries": 8,
+       "cost": 0.12,
+       "processing_time": 15.2
+     },
+     "meta": {},
+     "error": null
+   }
+   ```
 
 所有端点由 FastAPI 自动暴露 Swagger（`/docs`），且必须同步更新此文件的定义。
 
@@ -119,5 +164,79 @@ data/
 5. **扩展点**：
    - 若未来接入其他渠道（X、WeChat 等），仅需在 `feeds.yaml` 添加配置、在 Python 采集器新增 Processor，然后 API 自动暴露；前端只要根据 `tags/source` 渲染即可。
    - 若要启用 AI（如自动摘要），需在此文档新增“AI 服务”章节并定义端点，再实装。
+
+## 5. AI 服务规范
+
+### 5.1 服务提供商
+| 提供商 | 用途 | 配置文件 |
+|--------|------|----------|
+| 火山引擎 Ark | 文本分析、摘要、评分 | `config/ai_config.yaml` |
+
+### 5.2 模型配置
+| 模型别名 | Endpoint ID | 用途 |
+|----------|-------------|------|
+| `doubao-pro` | `ep-m-20260109105434-7ctqf` | 评分、详细分析 |
+| `doubao-lite` | `ep-m-20260109105434-ssltn` | 摘要、标签提取 |
+| `deepseek-r1` | `ep-m-20260109140845-8llf9` | 复杂推理 |
+| `deepseek-v3` | `ep-m-20251223160443-xhb7r` | 文本生成 |
+| `doubao-vision` | `ep-m-20260109105434-cgw5s` | 视觉理解 |
+
+### 5.3 分析器输入输出规范
+
+#### SummaryAnalyzer（摘要生成）
+```yaml
+Input:
+  entry:
+    title: string        # 必填
+    description: string  # 可选
+    tags: string         # JSON 数组字符串
+    stars: int           # 可选
+Output:
+  summary: string        # ≤100字中文摘要
+Model: doubao-lite
+```
+
+#### TagAnalyzer（标签提取）
+```yaml
+Input:
+  entry:
+    title: string
+    description: string
+    tags: string         # 现有标签
+Output:
+  tags: string           # JSON 数组，3-5个英文标签
+Model: doubao-lite
+```
+
+#### ScoreAnalyzer（质量评分）
+```yaml
+Input:
+  entry:
+    title: string
+    description: string
+    tags: string
+    stars: int
+Output:
+  score: float           # 0-100分
+Model: doubao-pro
+Dimensions:
+  - 技术创新性 (30%)
+  - 实用性 (25%)
+  - 项目成熟度 (20%)
+  - 学习价值 (15%)
+  - 可维护性 (10%)
+```
+
+### 5.4 成本控制
+| 参数 | 值 | 说明 |
+|------|-----|------|
+| `daily_budget` | 10.0 元 | 每日预算上限 |
+| `daily_limit` | 1000 次 | 每日分析次数上限 |
+| `concurrent_requests` | 5 | 并发请求数 |
+
+### 5.5 错误处理
+- API 调用失败时重试 3 次，间隔 1 秒
+- 超过预算时返回 `429 Too Many Requests`
+- 非英文内容返回 `400 Bad Request`
 
 > 任何新增接口、字段或架构组件（包括引入 AI 服务、云端数据库等），请先编辑本文件并获批后再开发。

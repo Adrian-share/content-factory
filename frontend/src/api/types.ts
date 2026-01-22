@@ -10,6 +10,16 @@ export interface Entry {
   published_at: string | null
   collected_at: string
   priority: number
+
+  // AI 分析字段
+  ai_summary: string | null
+  ai_tags: string[]
+  ai_score: number | null
+  ai_category: string | null
+  ai_analysis: string | null
+  ai_processed_at: string | null
+  ai_model_used: string | null
+  ai_cost: number | null
 }
 
 export interface StatsSummary {
