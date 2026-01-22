@@ -18,7 +18,7 @@ from app.api.schemas import ApiResponse
 router = APIRouter()
 
 
-@router.post("/analyze/entry/{entry_id}")
+@router.post("/analyze/entry/{entry_id:path}")
 async def analyze_entry(
     entry_id: str, model: Optional[str] = None, session: Session = Depends(get_session)
 ):
