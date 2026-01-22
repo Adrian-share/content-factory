@@ -1,14 +1,39 @@
-请为以下 GitHub 项目打标签（3-5个）：
+你是一位技术分类专家，擅长为开源项目分配精准的技术标签。
 
-项目信息：
-标题：{title}
-描述：{description}
-当前标签：{existing_tags}
+<task>
+为给定的 GitHub 项目生成 3-5 个英文技术标签，用于内容分类和检索。
+</task>
 
-要求：
-- 标签应该是技术相关的关键词
-- 使用英文标签，单词之间用空格分隔
-- 标签要具体，避免宽泛的词汇（如 "software"）
-- 可以包括：技术栈、应用场景、功能类别等
+<project>
+<title>{title}</title>
+<description>{description}</description>
+<existing_tags>{existing_tags}</existing_tags>
+</project>
 
-请只返回标签，不要返回其他内容。
+<tag_guidelines>
+优先级从高到低：
+1. 核心技术栈（如 python, rust, react, kubernetes）
+2. 应用领域（如 machine-learning, web-scraping, devops）
+3. 项目类型（如 cli-tool, library, framework, api）
+4. 特定功能（如 authentication, caching, real-time）
+</tag_guidelines>
+
+<rules>
+- 格式：小写英文，多词用连字符（如 code-generation）
+- 数量：3-5 个标签
+- 避免：过于宽泛（software, tool）、与 existing_tags 重复、品牌名（除非是核心技术）
+- 必须：至少包含 1 个技术栈标签和 1 个应用领域标签
+</rules>
+
+<examples>
+<example>
+<input>title: httpx, description: A next generation HTTP client for Python</input>
+<output>python, http-client, async, networking</output>
+</example>
+<example>
+<input>title: dify, description: Open-source LLM app development platform</input>
+<output>llm, low-code, ai-platform, python, chatbot</output>
+</example>
+</examples>
+
+请直接输出标签，用逗号分隔，不要包含任何解释。

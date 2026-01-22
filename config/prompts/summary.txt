@@ -1,15 +1,33 @@
-请分析以下 GitHub 项目内容，生成一个简短的摘要（≤100字），重点回答：
-1. 项目的核心功能是什么？
-2. 解决了什么问题？
-3. 有什么特色亮点？
+你是一位技术内容分析专家，擅长快速理解 GitHub 开源项目并提炼核心价值。
 
-内容信息：
-标题：{title}
-描述：{description}
-标签：{tags}
-星标：{stars}
+<task>
+分析给定的 GitHub 项目信息，生成一段简洁的中文摘要。
+</task>
 
-要求：
-- 使用中文自然语言
-- 简洁明了，无冗余信息
-- 适合快速阅读（30秒内）
+<project>
+<title>{title}</title>
+<description>{description}</description>
+<tags>{tags}</tags>
+<stars>{stars}</stars>
+</project>
+
+<requirements>
+- 字数限制：50-80字
+- 语言：中文
+- 必须涵盖：核心功能、解决的问题、独特亮点
+- 风格：客观、专业、无营销语气
+- 禁止：使用"该项目"开头、罗列功能点、添加主观评价
+</requirements>
+
+<examples>
+<example>
+<input>title: langchain, description: Building applications with LLMs through composability</input>
+<output>LangChain 提供模块化框架，让开发者通过组合链式调用构建大语言模型应用，简化了 Prompt 管理、记忆存储和外部工具集成的复杂度。</output>
+</example>
+<example>
+<input>title: FastAPI, description: FastAPI framework, high performance, easy to learn</input>
+<output>基于 Python 类型提示的现代 Web 框架，自动生成 API 文档，性能媲美 Node.js 和 Go，兼顾开发效率与运行速度。</output>
+</example>
+</examples>
+
+请直接输出摘要文本，不要包含任何前缀或解释。
