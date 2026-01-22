@@ -23,7 +23,8 @@ def get_session() -> Session:
 def upsert_entry(session: Session, data: dict) -> Entry:
     """插入或更新条目，保留 priority。"""
     # Entry 模型的有效字段
-    valid_fields = {"id", "title", "url", "description", "language", "stars", "tags", "source", "published_at", "collected_at", "priority", "hash"}
+    valid_fields = {"id", "title", "url", "description", "language", "stars", "tags", "source", "published_at", "collected_at", "priority", "hash",
+                    "ai_summary", "ai_tags", "ai_score", "ai_category", "ai_analysis", "ai_processed_at", "ai_model_used", "ai_cost"}
 
     existing = session.get(Entry, data["id"])
     if existing:

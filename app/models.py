@@ -21,6 +21,16 @@ class Entry(SQLModel, table=True):
     priority: int = Field(default=0)  # 0=未标记, 1=无用, 2=值得看, 3=收藏
     hash: Optional[str] = None
 
+    # AI 分析字段
+    ai_summary: Optional[str] = None        # AI 生成的30秒摘要
+    ai_tags: str = "[]"                     # AI 生成的标签（JSON 数组）
+    ai_score: Optional[float] = None        # AI 评分（0-100分）
+    ai_category: Optional[str] = None       # 内容类别
+    ai_analysis: Optional[str] = None       # 详细分析
+    ai_processed_at: Optional[str] = None   # 分析时间
+    ai_model_used: Optional[str] = None     # 使用的模型
+    ai_cost: Optional[float] = None         # 分析成本（元）
+
 
 class Run(SQLModel, table=True):
     """采集运行记录表。"""
