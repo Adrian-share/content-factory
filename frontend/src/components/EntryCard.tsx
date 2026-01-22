@@ -43,14 +43,46 @@ export function EntryCard({ entry }: Props) {
           ))}
         </div>
       </div>
-      {entry.description && (
+
+      {/* AI 摘要 */}
+      {entry.ai_summary && (
+        <p className="text-sm text-green-600 mt-2 line-clamp-2">
+          <strong>AI 摘要:</strong> {entry.ai_summary}
+        </p>
+      )}
+
+      {/* 原始描述 */}
+      {entry.description && !entry.ai_summary && (
         <p className="text-sm text-gray-600 mt-2 line-clamp-2">{entry.description}</p>
       )}
-      <div className="flex gap-2 mt-2 text-xs text-gray-500">
+
+      {/* 标签 */}
+      <div className="flex gap-2 mt-2 text-xs text-gray-500 flex-wrap">
         {entry.tags.map((tag) => (
           <span key={tag} className="bg-gray-100 px-2 py-0.5 rounded">{tag}</span>
         ))}
+        {entry.ai_tags && entry.ai_tags.length > 0 && (
+          <>
+            {entry.ai_tags.map((tag) => (
+              <span key={`ai-${tag}`} className="bg-blue-100 px-2 py-0.5 rounded text-blue-700">{tag}</span>
+            ))}
+          </>
+        )}
         {entry.stars && <span>⭐ {entry.stars}</span>}
+      </div>
+
+      {/* AI 评分和分类 */}
+      <div className="flex gap-2 mt-2 text-xs">
+        {entry.ai_score && (
+          <span className="bg-yellow-100 px-2 py-0.5 rounded text-yellow-700">
+            AI 评分: {entry.ai_score}分
+          </span>
+        )}
+        {entry.ai_category && (
+          <span className="bg-purple-100 px-2 py-0.5 rounded text-purple-700">
+            分类: {entry.ai_category}
+          </span>
+        )}
       </div>
     </div>
   )
