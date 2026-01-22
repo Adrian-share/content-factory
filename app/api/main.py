@@ -6,6 +6,7 @@ from sqlmodel import select, func
 from app.database import init_db, get_session
 from app.models import Entry
 from app.api.schemas import ApiResponse, EntryOut, PriorityUpdate, StatsSummary
+from app.api.analysis import router as analysis_router
 
 app = FastAPI(title="Content Factory API")
 
@@ -15,6 +16,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# 注册分析路由
+app.include_router(analysis_router, prefix="/api")
 
 
 @app.on_event("startup")
@@ -41,7 +45,7 @@ def list_entries(
         stmt = stmt.order_by(Entry.collected_at.desc()).offset(offset).limit(limit)
         entries = session.exec(stmt).all()
         result = [
-            EntryOut(**{**e.model_dump(), "tags": json.loads(e.tags)})
+            EntryOut(**{**e.model_dump(), "tags": json.loads(e.tags), "ai_tags": json.loads(e.ai_tags)})
             for e in entries
         ]
         return ApiResponse(data=result, meta={"count": len(result)})
@@ -54,7 +58,7 @@ def get_entry(entry_id: str):
         if not entry:
             raise HTTPException(404, "Entry not found")
         return ApiResponse(
-            data=EntryOut(**{**entry.model_dump(), "tags": json.loads(entry.tags)})
+            data=EntryOut(**{**entry.model_dump(), "tags": json.loads(entry.tags), "ai_tags": json.loads(entry.ai_tags)})
         )
 
 
@@ -69,7 +73,7 @@ def update_priority(body: PriorityUpdate):
         session.commit()
         session.refresh(entry)
         return ApiResponse(
-            data=EntryOut(**{**entry.model_dump(), "tags": json.loads(entry.tags)})
+            data=EntryOut(**{**entry.model_dump(), "tags": json.loads(entry.tags), "ai_tags": json.loads(entry.ai_tags)})
         )
 
 
