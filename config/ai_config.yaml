@@ -1,0 +1,62 @@
+# AI 配置文件
+volcengine:
+  # 火山引擎 API 密钥
+  api_key: "90cdc38e-648f-4685-870f-bf712664ea26"
+  # 火山引擎区域
+  region: "cn-beijing"
+  # 火山引擎服务地址
+  endpoint: "ark.cn-beijing.volces.com"
+
+# 模型配置 - Endpoint ID 映射
+models:
+  # 专业文本分析（用于评分、复杂分析）
+  doubao-pro:
+    endpoint_id: "ep-m-20260109105434-7ctqf"
+    model_id: "doubao-1-5-pro-32k-250115"
+    description: "Doubao-1.5-pro-32k 专业文本模型"
+  # 轻量文本分析（用于摘要、标签）
+  doubao-lite:
+    endpoint_id: "ep-m-20260109105434-ssltn"
+    model_id: "doubao-1-5-lite-32k-250115"
+    description: "Doubao-1.5-lite-32k 轻量模型"
+  # DeepSeek 推理模型（用于复杂推理任务）
+  deepseek-r1:
+    endpoint_id: "ep-m-20260109140845-8llf9"
+    model_id: "deepseek-r1-250528"
+    description: "DeepSeek-R1 推理模型"
+  # DeepSeek V3 文本生成
+  deepseek-v3:
+    endpoint_id: "ep-m-20251223160443-xhb7r"
+    model_id: "deepseek-v3-250324"
+    description: "DeepSeek-V3 文本生成"
+  # 视觉理解模型
+  doubao-vision:
+    endpoint_id: "ep-m-20260109105434-cgw5s"
+    model_id: "doubao-1-5-vision-pro-32k-250115"
+    description: "Doubao-1.5-vision-pro-32k 视觉模型"
+
+# 默认模型选择
+default_models:
+  summary: "doubao-lite"      # 摘要生成用轻量模型
+  tags: "doubao-lite"         # 标签提取用轻量模型
+  score: "doubao-pro"         # 评分用专业模型
+  analysis: "doubao-pro"      # 详细分析用专业模型
+
+cost_control:
+  # 每日预算（元）
+  daily_budget: 10.0
+  # 每日分析次数限制
+  daily_limit: 1000
+  # 并发请求数
+  concurrent_requests: 5
+
+cache:
+  # 分析结果缓存时间（小时）
+  cache_ttl: 24
+
+# 语言检测配置
+language_detection:
+  # 是否启用语言检测
+  enabled: true
+  # 支持的语言
+  supported_languages: ["en"]

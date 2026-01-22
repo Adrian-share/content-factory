@@ -1,9 +1,9 @@
 """质量评分分析器。"""
+
 from typing import Any
 import json
 from app.analyzers.base import BaseAnalyzer
 from app.analyzers.volcengine.client import VolcengineClient
-from app.analyzers.scoring import ScoringSystem
 
 
 class ScoreAnalyzer(BaseAnalyzer):
@@ -29,7 +29,7 @@ class ScoreAnalyzer(BaseAnalyzer):
             title=entry.title,
             description=entry.description or "",
             tags=", ".join(tags),
-            stars=entry.stars or 0
+            stars=entry.stars or 0,
         )
 
         # 调用火山引擎 Maas 服务
@@ -37,7 +37,7 @@ class ScoreAnalyzer(BaseAnalyzer):
             response = self.client.chat_completion(
                 model="doubao-pro",
                 messages=[{"role": "user", "content": prompt}],
-                max_tokens=10
+                max_tokens=10,
             )
 
             # 解析分数

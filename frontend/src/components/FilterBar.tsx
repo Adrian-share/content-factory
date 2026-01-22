@@ -21,10 +21,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
     <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
       <div className="flex flex-wrap gap-4 items-center">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="ai-score-filter" className="block text-sm font-medium text-gray-700 mb-2">
             AI 评分
           </label>
           <select
+            id="ai-score-filter"
             value={aiScoreFilter}
             onChange={(e) => onScoreFilterChange(e.target.value)}
             className="p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
@@ -37,10 +38,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="ai-category-filter" className="block text-sm font-medium text-gray-700 mb-2">
             分类
           </label>
           <select
+            id="ai-category-filter"
             value={aiCategoryFilter}
             onChange={(e) => onCategoryFilterChange(e.target.value)}
             className="p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"

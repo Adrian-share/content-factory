@@ -1,5 +1,6 @@
 """AI 分析 API 接口。"""
-from typing import Any, List, Optional
+
+from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session
 from datetime import datetime, timezone
@@ -18,7 +19,9 @@ router = APIRouter()
 
 
 @router.post("/analyze/entry/{entry_id}")
-async def analyze_entry(entry_id: str, model: Optional[str] = None, session: Session = Depends(get_session)):
+async def analyze_entry(
+    entry_id: str, model: Optional[str] = None, session: Session = Depends(get_session)
+):
     """分析单个条目"""
     entry = session.get(Entry, entry_id)
     if not entry:
@@ -30,7 +33,9 @@ async def analyze_entry(entry_id: str, model: Optional[str] = None, session: Ses
     if not model:
         model = select_model(entry)
         if model == "skip":
-            raise HTTPException(status_code=400, detail="Content is not suitable for analysis")
+            raise HTTPException(
+                status_code=400, detail="Content is not suitable for analysis"
+            )
 
     client = VolcengineClient()
 

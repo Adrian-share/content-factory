@@ -1,4 +1,5 @@
 """标签和分类分析器。"""
+
 from typing import Any, List
 import json
 import yaml
@@ -31,7 +32,7 @@ class TagAnalyzer(BaseAnalyzer):
         prompt = prompt_template.format(
             title=entry.title,
             description=entry.description or "",
-            existing_tags=", ".join(existing_tags_list)
+            existing_tags=", ".join(existing_tags_list),
         )
 
         # 调用火山引擎 Maas 服务
@@ -39,7 +40,7 @@ class TagAnalyzer(BaseAnalyzer):
             response = self.client.chat_completion(
                 model="doubao-light",
                 messages=[{"role": "user", "content": prompt}],
-                max_tokens=100
+                max_tokens=100,
             )
 
             # 解析标签
@@ -54,13 +55,13 @@ class TagAnalyzer(BaseAnalyzer):
     def _parse_tags(self, text: str) -> List[str]:
         """解析 AI 返回的标签"""
         tags = []
-        for line in text.strip().split('\n'):
+        for line in text.strip().split("\n"):
             line = line.strip()
-            if line and not line.startswith('#'):
+            if line and not line.startswith("#"):
                 # 处理多种标签格式
-                if ',' in line:
-                    tags.extend([tag.strip() for tag in line.split(',') if tag.strip()])
-                elif ' ' in line:
+                if "," in line:
+                    tags.extend([tag.strip() for tag in line.split(",") if tag.strip()])
+                elif " " in line:
                     tags.extend([tag.strip() for tag in line.split() if tag.strip()])
                 else:
                     tags.append(line)
@@ -78,7 +79,10 @@ class TagAnalyzer(BaseAnalyzer):
         for category in self.categories:
             for keyword in category["keywords"]:
                 # 确保完全匹配或单词边界匹配，避免子字符串匹配
-                if any(keyword == tag.lower() or f" {keyword} " in f" {tag.lower()} " for tag in tags):
+                if any(
+                    keyword == tag.lower() or f" {keyword} " in f" {tag.lower()} "
+                    for tag in tags
+                ):
                     return category["name"]
 
         # 如果没有匹配到分类，返回默认分类

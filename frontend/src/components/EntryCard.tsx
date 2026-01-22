@@ -58,12 +58,13 @@ export function EntryCard({ entry }: Props) {
 
       {/* 标签 */}
       <div className="flex gap-2 mt-2 text-xs text-gray-500 flex-wrap">
+        {entry.language && <span className="bg-green-100 px-2 py-0.5 rounded text-green-700">{entry.language}</span>}
         {entry.tags.map((tag) => (
           <span key={tag} className="bg-gray-100 px-2 py-0.5 rounded">{tag}</span>
         ))}
         {entry.ai_tags && entry.ai_tags.length > 0 && (
           <>
-            {entry.ai_tags.map((tag) => (
+            {entry.ai_tags.filter(tag => !entry.tags.includes(tag)).map((tag) => (
               <span key={`ai-${tag}`} className="bg-blue-100 px-2 py-0.5 rounded text-blue-700">{tag}</span>
             ))}
           </>

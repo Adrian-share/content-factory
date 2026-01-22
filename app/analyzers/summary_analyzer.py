@@ -1,5 +1,6 @@
 """摘要生成分析器。"""
-from typing import Any, Dict
+
+from typing import Any
 from app.analyzers.base import BaseAnalyzer
 from app.analyzers.volcengine.client import VolcengineClient
 import json
@@ -28,7 +29,7 @@ class SummaryAnalyzer(BaseAnalyzer):
             title=entry.title,
             description=entry.description or "",
             tags=", ".join(tags),
-            stars=entry.stars or 0
+            stars=entry.stars or 0,
         )
 
         # 调用火山引擎 Maas 服务
@@ -36,7 +37,7 @@ class SummaryAnalyzer(BaseAnalyzer):
             response = self.client.chat_completion(
                 model="doubao-light",
                 messages=[{"role": "user", "content": prompt}],
-                max_tokens=200
+                max_tokens=200,
             )
             return response.strip()
         except Exception as e:
